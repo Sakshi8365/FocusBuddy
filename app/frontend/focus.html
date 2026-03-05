@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Focus Buddy Session</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="app-page">
+
+<div class="container app-shell" id="focusRoot">
+
+<header class="page-header">
+<div>
+<p class="eyebrow">Focus Buddy</p>
+<h1>Focus Session</h1>
+<p class="page-subtitle">One timer. One mission. Full concentration.</p>
+</div>
+<div class="header-actions">
+<button class="secondary" onclick="goDashboard()">Back to Dashboard</button>
+</div>
+</header>
+
+<section class="panel timer-shell" id="focusPanel">
+<p id="focusMission" class="mission-pill">Mission: (none)</p>
+<p id="focusMode" class="focus-mode">Realm mission active</p>
+<p id="nudgeText" class="nudge-text">Pick one tiny action and start there.</p>
+<div id="timer" class="timer">25:00</div>
+<div class="form-actions">
+<button id="startFocusBtn" onclick="startTimer()">Start Focus</button>
+<button id="pauseFocusBtn" class="ghost hidden" onclick="pauseFocusSession()">Pause</button>
+<button id="resumeFocusBtn" class="ghost hidden" onclick="resumeFocusSession()">Resume</button>
+<button id="reentryBtn" class="small hidden" onclick="startReentryReset()">30s Re-entry</button>
+<button id="reminderBtn" class="small" onclick="enableFocusReminders()">Enable Reminders</button>
+</div>
+<p id="reentryStatus" class="support-note hidden">Re-entry reset: 00:30</p>
+</section>
+
+<section class="panel adhd-tools">
+<h2>ADHD Support Tools</h2>
+<div class="support-grid">
+<div class="support-card">
+<p class="support-title">One Tiny Win</p>
+<p class="support-copy">Write the single outcome for this session.</p>
+<input id="focusIntent" placeholder="Example: write intro paragraph">
+<div class="form-actions">
+<button class="small" onclick="saveFocusIntent()">Save Intent</button>
+</div>
+<p id="intentStatus" class="support-note">No intent saved yet.</p>
+</div>
+
+<div class="support-card">
+<p class="support-title">Distraction Capture</p>
+<p class="support-copy">Offload distractions quickly, then continue.</p>
+<input id="distractionInput" placeholder="What pulled your attention?">
+<div class="form-actions">
+<button class="small secondary" onclick="addDistraction()">Capture</button>
+</div>
+<p id="distractionCount" class="support-note">Captured: 0</p>
+<div id="distractionList" class="stack-list"></div>
+</div>
+</div>
+</section>
+
+<section class="panel hidden" id="breakPanel">
+<h2>Recovery Break</h2>
+<p class="support-copy">Take a short reset before your next mission.</p>
+<div id="breakTimer" class="break-timer">05:00</div>
+<div class="form-actions">
+<button id="startBreakBtn" class="small" onclick="startBreakTimer()">Start Break</button>
+<button id="skipBreakBtn" class="ghost small" onclick="skipBreak()">Skip</button>
+</div>
+</section>
+
+<section class="panel hidden" id="sessionRecoveryPanel">
+<h2>Session Recovery</h2>
+<p class="support-copy">A previous focus session was interrupted. Resume or discard it.</p>
+<div class="form-actions">
+<button class="small" onclick="resumeRecoveredSession()">Resume Session</button>
+<button class="ghost small" onclick="discardRecoveredSession()">Discard</button>
+</div>
+</section>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

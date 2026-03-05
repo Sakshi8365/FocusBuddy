@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Focus Buddy</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="welcome-page">
+
+<div class="container auth-container" id="authRoot">
+<p class="eyebrow">Focus Buddy</p>
+<h1>Welcome to Focus Buddy!</h1>
+<p class="subtitle">Ready to focus?</p>
+<p class="realm-copy">Enter the Focus Realm, clear missions, and unlock boss runs.</p>
+<p class="panel-copy"><a href="privacy.html">Privacy Policy</a></p>
+
+<div id="authChooser" class="auth-chooser">
+<button onclick="showAuthForm('login')">Login</button>
+<button class="secondary" onclick="showAuthForm('signup')">Sign In</button>
+</div>
+
+<div id="signupForm" class="auth-form hidden">
+<h2>Sign In</h2>
+<input id="reg_username" placeholder="username">
+<input id="reg_email" placeholder="email">
+<input id="reg_password" type="password" placeholder="password">
+
+<button onclick="register()">Create Account</button>
+</div>
+
+<div id="loginForm" class="auth-form hidden">
+<h2>Login</h2>
+<input id="login_email" placeholder="email">
+<input id="login_password" type="password" placeholder="password">
+<button onclick="login()">Login</button>
+</div>
+
+<button id="backToChoicesBtn" class="ghost link-button hidden" onclick="showAuthChooser()">
+Back
+</button>
+
+<div class="auth-form">
+<h2>Account Recovery</h2>
+<input id="recover_email" placeholder="email">
+<div class="form-actions">
+<button class="small ghost" onclick="requestRecoveryCode()">Request Recovery Code</button>
+</div>
+<input id="recover_code" placeholder="recovery code">
+<input id="recover_new_password" type="password" placeholder="new password">
+<div class="form-actions">
+<button class="small secondary" onclick="confirmRecoveryCode()">Reset Password</button>
+</div>
+</div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

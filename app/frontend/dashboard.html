@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Focus Buddy Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="app-page">
+
+<div class="container app-shell" id="dashboardRoot">
+
+<header class="page-header">
+<div>
+<p class="eyebrow">Focus Buddy</p>
+<h1>Dashboard</h1>
+<p class="page-subtitle">Track your progress and keep your momentum alive.</p>
+</div>
+<div class="header-actions">
+<button onclick="goMissions()">View Missions</button>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+</header>
+
+<section class="stats-grid">
+<article class="stat-card">
+<p class="stat-label">Experience</p>
+<p id="xp" class="stat-value">XP: 0</p>
+</article>
+
+<article class="stat-card">
+<p class="stat-label">Level</p>
+<p id="level" class="stat-value">Level: 1</p>
+</article>
+
+<article class="stat-card">
+<p class="stat-label">Streak</p>
+<p id="streak" class="stat-value">Streak: 0</p>
+</article>
+
+<article class="stat-card">
+<p class="stat-label">Sessions</p>
+<p id="sessions" class="stat-value">Sessions: 0</p>
+</article>
+
+<article class="stat-card">
+<p class="stat-label">Today</p>
+<p id="today" class="stat-value">Today: 0 min</p>
+</article>
+
+<article class="stat-card">
+<p class="stat-label">This Week</p>
+<p id="week" class="stat-value">This week: 0 min</p>
+</article>
+</section>
+
+<section class="panel">
+<h2>Settings</h2>
+<div class="form-grid two-col">
+<input id="focusMinutes" placeholder="focus minutes">
+<input id="breakMinutes" placeholder="break minutes">
+</div>
+<div class="form-actions">
+<button onclick="saveSettings()">Save Settings</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Privacy & Data</h2>
+<p class="panel-copy">Control retention window and purge old focus data on demand.</p>
+<div class="form-grid two-col">
+<input id="retentionDays" placeholder="retention days">
+</div>
+<div class="form-actions">
+<button class="ghost" onclick="savePrivacySettings()">Save Retention</button>
+<button class="secondary" onclick="purgeOldData()">Purge Old Data</button>
+<button class="small" onclick="window.location='privacy.html'">Privacy Policy</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Recent Focus</h2>
+<div id="historyList" class="stack-list"></div>
+</section>
+
+<section class="panel">
+<h2>Parent Monitor</h2>
+<p class="panel-copy">Add children, watch risk badges, and open each report with Today / 7d / 30d filters.</p>
+<div class="form-grid two-col">
+<input id="parentPin" type="password" placeholder="parent PIN (4+ chars)">
+<input id="parentPinRequired" placeholder="PIN required for reports? yes/no">
+</div>
+<div class="form-actions">
+<button class="ghost" onclick="saveParentSecurity()">Save Parent Security</button>
+<button class="small" onclick="verifyParentPinPrompt()">Verify PIN</button>
+</div>
+<div class="form-grid">
+<input id="child_username" placeholder="child username">
+<input id="child_email" placeholder="child email">
+<input id="child_password" type="password" placeholder="child password">
+</div>
+<div class="form-actions">
+<button onclick="createChild()">Add Child</button>
+</div>
+<div id="childrenList" class="stack-list"></div>
+</section>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

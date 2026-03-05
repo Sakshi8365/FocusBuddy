@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Focus Buddy Missions</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="app-page">
+
+<div class="container app-shell" id="missionsRoot">
+
+<header class="page-header">
+<div>
+<p class="eyebrow">Focus Buddy</p>
+<h1>Missions</h1>
+<p class="page-subtitle">Pick your challenge and start your next focus run.</p>
+</div>
+<div class="header-actions">
+<button class="secondary" onclick="goDashboard()">Back to Dashboard</button>
+</div>
+</header>
+
+<section class="panel">
+<h2>Realm Map</h2>
+<p class="panel-copy">Advance from easy zones to hard arenas. Missions with 50+ minutes are boss fights.</p>
+<div class="realm-legend">
+<span class="legend-pill easy">Easy Zone</span>
+<span class="legend-pill medium">Medium Zone</span>
+<span class="legend-pill hard">Hard Zone</span>
+<span class="legend-pill boss">Boss Zone</span>
+</div>
+<div id="missionList" class="stack-list realm-map"></div>
+</section>
+
+<section class="panel">
+<h2>Create Mission</h2>
+<div class="form-grid">
+<input id="title" placeholder="mission title">
+<input id="description" placeholder="description (optional)">
+<input id="duration" placeholder="minutes">
+<input id="reward" placeholder="reward xp">
+<input id="difficulty" placeholder="difficulty (easy/medium/hard)">
+</div>
+<div class="form-actions">
+<button onclick="createMission()">Create Mission</button>
+</div>
+</section>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

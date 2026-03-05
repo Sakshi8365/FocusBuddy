@@ -1,0 +1,20 @@
+# Python cache / bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Local database and environment files
+*.db
+.env
+.env.*
+
+# Tooling / IDE
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
